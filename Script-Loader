@@ -1,0 +1,26 @@
+
+
+local Loaders = {
+    {
+        ids = {3623096087}, -- Muscle Legend
+        url = "https://api.jnkie.com/api/v1/luascripts/public/02f6c14a5356129867a877650ad3e8686dc2109a7d988140ed48b299534ff8de/download"
+    }
+}
+
+local _HttpGet = game.HttpGet
+local _loadstring = loadstring
+local _pcall = pcall
+local _game = game
+
+for _, loader in ipairs(Loaders) do
+    if table.find(loader.ids, _game.PlaceId) then
+        local success, response = _pcall(_HttpGet, _game, loader.url)
+        if success and response and response ~= "" then
+            local fn = _loadstring(response)
+            if fn then
+                _pcall(fn)
+            end
+        end
+        break
+    end
+end
